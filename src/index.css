@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/fredoka/700.css";
+
+/* Site-wide colors and fonts. Change these to restyle the whole site. */
+@theme {
+  --color-paper: #eceff1;        /* cool light gray background (Adi picked it over pale sage) */
+  --color-card: #fcfdfa;         /* panels: off-white tinted toward the palette, not pure white */
+  --color-ink: #1c2a1f;          /* deep green-black "pen": text, borders, shadows */
+  --color-muted: #5d6b5f;        /* secondary text */
+  --color-line: #d3d9dd;         /* faint dividers, cool gray to match the background */
+  --color-accent: #22502e;       /* dark forest green */
+  --color-accent-dark: #183a21;
+  --color-accent-soft: #e3ebdc;  /* light green fill */
+  --color-marker: #c6e3b0;       /* leaf-green highlighter */
+  --color-sky: #e3ebdc;          /* sticker fill */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;  /* headings: a warm serif */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; /* body: an engineering sans, not the default Inter */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Building blocks (use these classes anywhere) ---------- */
+
+/* A panel: ink border + offset shadow */
+.panel {
+  background: var(--color-card);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 10px;
+}
+
+/* The offset shadow is saved for the cards that matter most (intro + the project) */
+.panel-pop {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+/* Button. Add .btn-primary for the green one. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--color-card);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+/* Plain buttons: no shadow, just a tint on hover */
+.btn:hover {
+  background-color: var(--color-accent-soft);
+}
+/* The main button on each screen is the only one that's raised */
+.btn-primary,
+.btn-raised {
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+/* Hover is a color change only (no lift). Pressing pushes the button in. */
+.btn-raised:hover {
+  filter: brightness(0.95);
+}
+.btn-primary:hover { background: var(--color-accent-dark); }
+.btn-primary:active,
+.btn-raised:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+/* Big serif title */
+.comic-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+/* Headings in the serif font are a bit bolder by default */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Visible keyboard focus for links, buttons, and form fields */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Highlighter swipe behind text */
+.highlight {
+  background: linear-gradient(transparent 62%, var(--color-marker) 62%);
+  padding: 0 0.15em;
+}
+
+/* Print-style dot pattern for backgrounds */
+.halftone {
+  background-image: radial-gradient(var(--color-ink) 1.1px, transparent 1.4px);
+  background-size: 11px 11px;
+}
+
+/* Red-and-white checkered strip, like fast food paper (color comes from --check) */
+.checker {
+  height: 14px;
+  background: repeating-conic-gradient(var(--check, #d7322d) 0 25%, #ffffff 0 50%) 0 0 / 14px 14px;
+}
+
+/* Receipt with a torn zigzag bottom edge (home page, latest project) */
+.receipt {
+  box-shadow: 3px 3px 0 0 rgb(0 0 0 / 0.25);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+
+/* Price tag sticker: pointed left end with a punched hole */
+.price-tag {
+  /* place it with Tailwind's absolute/relative classes */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.9rem 0.35rem 1.6rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 0 10px 10px 0;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+.price-tag::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  background: inherit;
+  border-left: 2.5px solid var(--color-ink);
+  border-bottom: 2.5px solid var(--color-ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+.price-tag::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  transform: translateY(-50%);
+}
+
+/* ---------- Animations ---------- */
+
+/* Page transition: each new page fades in */
+/* Motion rules (see DESIGN.md): page swap is a 150ms fade, nothing slides in. */
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-enter {
+  animation: page-in 150ms ease-out both;
+}
+
+/* Squiggle under your name draws itself in */
+@keyframes draw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-in {
+  stroke-dasharray: 400;
+  animation: draw 1.2s 0.4s ease-out both;
+}
+
+
+/* Things that fade in when you scroll to them (see Reveal.jsx) */
+
+/* Respect people who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
