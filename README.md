@@ -1,26 +1,16 @@
-# Aditya Veeramony: portfolio
+# Aditya Veeramony
 
-My personal site: internships, school, clubs, and my Wednesday's Pricing Pipeline project.
-Built with React, Vite, and Tailwind CSS.
+Source code for my personal site: **[adityaveeramony.vercel.app](https://adityaveeramony.vercel.app)**
+
+I'm a Computer Engineering junior at Texas A&M. The site covers my internships at Wendy's and Leonardo DRS, school, clubs, and my project [Wednesday's Pricing Pipeline](https://github.com/AdiVee05/restaurant-pricing-pipeline), a data pipeline on Azure for a made-up fast food chain.
+
+## Built with
+React, Vite, and Tailwind CSS. Hosted on Vercel.
+
+All the text on the site lives in `src/data/`, so updating a job or adding a project means editing one file instead of the page layouts. The design rules I followed are in [`DESIGN.md`](DESIGN.md).
 
 ## Run it locally
 ```
 npm install
 npm run dev
 ```
-Then open the link it prints (usually http://localhost:5173).
-
-## Where things are
-- `src/data/profile.js`: name, headline, links, resume file
-- `src/data/about.js`: bio, school, skills, jobs, clubs, contact text
-- `src/data/projects.js`: projects (add one = add one object)
-- `src/pages/`: one file per page (Home, About, Experience, Projects, ProjectPage, Contact)
-- `src/components/`: shared pieces (Navbar, Footer, OrgCard, ProjectCard, Photo, SkillIcon)
-- `src/index.css`: colors, fonts, buttons
-- `public/`: photo, resume PDF, logos, screenshots, icons
-- `DESIGN.md`: the design rules this site follows. Read it before changing the look.
-
-## Deploy
-1. Push this folder to GitHub.
-2. On vercel.com, sign in with GitHub, click Add New > Project, import the repo, click Deploy.
-3. Every push to GitHub after that updates the live site automatically.
